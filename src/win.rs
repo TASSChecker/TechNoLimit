@@ -17,7 +17,7 @@ fn wide(s: &str) -> Vec<u16> {
 pub fn find_game() -> Option<HWND> {
     let class = wide(GAME_CLASS);
     let h = unsafe { FindWindowW(class.as_ptr(), std::ptr::null()) };
-    if h.is_null() {
+    if h as usize == 0 {
         None
     } else {
         Some(h)
