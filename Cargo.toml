@@ -1,0 +1,35 @@
+[package]
+name = "technolimit-launcher"
+version = "1.0.0"
+edition = "2021"
+description = "TechNoLimitLauncher: лаунчер для GreenTech RolePlay с интерфейсом на GPU (Vulkan / DirectX 12)"
+
+[[bin]]
+name = "TechNoLimitLauncher"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "=0.27.2", default-features = false, features = ["wgpu", "default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+flate2 = "1"
+tar = "0.4"
+rfd = "0.14"
+winit = "0.29"
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.3"
+windows-capture = "~1.4"
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
